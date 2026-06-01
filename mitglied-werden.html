@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mitglied werden – Tennisclub Sattledt</title>
+  <meta name="description" content="Mitgliedsbeiträge und Anmeldung beim Tennisclub Sattledt." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav">
+      <a href="index.html" class="logo"><span class="ball">🎾</span> TC Sattledt</a>
+      <button class="nav-toggle" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+      <ul class="nav-links">
+        <li><a href="index.html">Start</a></li>
+        <li><a href="verein.html">Verein</a></li>
+        <li><a href="training.html">Training</a></li>
+        <li><a href="anlage.html">Anlage</a></li>
+        <li><a href="mitglied-werden.html" class="active">Mitglied werden</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="page-banner">
+    <h1>Mitglied werden</h1>
+    <p>Werde Teil der TC-Sattledt-Familie – wir freuen uns auf dich!</p>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">Mitgliedsbeiträge 2026</h2>
+      <p class="section-subtitle">Faire Beiträge für unbegrenzten Tennisspaß. Die Saison läuft von Mai bis September.</p>
+      <div class="price-table">
+        <div class="price-card">
+          <h3>Jugend</h3>
+          <div class="amount">60 €<span> / Jahr</span></div>
+          <ul>
+            <li>bis 18 Jahre</li>
+            <li>Freies Spielen auf allen Plätzen</li>
+            <li>Vergünstigtes Training</li>
+            <li>Teilnahme an Jugendturnieren</li>
+          </ul>
+          <a href="#anmeldung" class="btn">Anmelden</a>
+        </div>
+        <div class="price-card featured">
+          <h3>Erwachsene</h3>
+          <div class="amount">140 €<span> / Jahr</span></div>
+          <ul>
+            <li>ab 19 Jahre</li>
+            <li>Freies Spielen auf allen Plätzen</li>
+            <li>Flutlichtnutzung inklusive</li>
+            <li>Teilnahme an Clubturnieren</li>
+            <li>Nutzung des Clubhauses</li>
+          </ul>
+          <a href="#anmeldung" class="btn">Anmelden</a>
+        </div>
+        <div class="price-card">
+          <h3>Familie</h3>
+          <div class="amount">280 €<span> / Jahr</span></div>
+          <ul>
+            <li>2 Erwachsene + Kinder</li>
+            <li>Freies Spielen auf allen Plätzen</li>
+            <li>Flutlichtnutzung inklusive</li>
+            <li>Vergünstigtes Kindertraining</li>
+            <li>Nutzung des Clubhauses</li>
+          </ul>
+          <a href="#anmeldung" class="btn">Anmelden</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-soft" id="anmeldung">
+    <div class="container">
+      <h2 class="section-title">Anmeldung</h2>
+      <p class="section-subtitle">Fülle einfach das Formular aus – wir melden uns mit allen Details bei dir.</p>
+      <div style="max-width: 640px; margin: 0 auto;">
+        <form id="contact-form">
+          <div id="form-note" class="form-note"></div>
+          <div>
+            <label for="name">Name *</label>
+            <input type="text" id="name" name="name" required />
+          </div>
+          <div>
+            <label for="email">E-Mail *</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+          <div>
+            <label for="membership">Gewünschte Mitgliedschaft</label>
+            <select id="membership" name="membership">
+              <option>Jugend</option>
+              <option>Erwachsene</option>
+              <option>Familie</option>
+            </select>
+          </div>
+          <div>
+            <label for="message">Nachricht</label>
+            <textarea id="message" name="message" rows="4" placeholder="Optional: Erzähl uns etwas über dich oder deine Tenniserfahrung."></textarea>
+          </div>
+          <button type="submit" class="btn">Anmeldung absenden</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>🎾 TC Sattledt</h4>
+        <p>Der Tennisclub im Herzen von Sattledt. Tennis für Jung und Alt seit 1981.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="verein.html">Verein</a></li>
+          <li><a href="training.html">Training</a></li>
+          <li><a href="anlage.html">Anlage</a></li>
+          <li><a href="mitglied-werden.html">Mitglied werden</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul class="footer-links">
+          <li>Sportplatzstraße 1</li>
+          <li>4642 Sattledt</li>
+          <li><a href="mailto:info@tc-sattledt.at">info@tc-sattledt.at</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year">2026</span> Tennisclub Sattledt · <a href="kontakt.html">Impressum & Kontakt</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

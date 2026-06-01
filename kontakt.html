@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kontakt – Tennisclub Sattledt</title>
+  <meta name="description" content="Kontakt, Anfahrt und Impressum des Tennisclub Sattledt." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="nav">
+      <a href="index.html" class="logo"><span class="ball">🎾</span> TC Sattledt</a>
+      <button class="nav-toggle" aria-label="Menü öffnen"><span></span><span></span><span></span></button>
+      <ul class="nav-links">
+        <li><a href="index.html">Start</a></li>
+        <li><a href="verein.html">Verein</a></li>
+        <li><a href="training.html">Training</a></li>
+        <li><a href="anlage.html">Anlage</a></li>
+        <li><a href="mitglied-werden.html">Mitglied werden</a></li>
+        <li><a href="kontakt.html" class="active">Kontakt</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="page-banner">
+    <h1>Kontakt</h1>
+    <p>Hast du Fragen? Wir helfen dir gerne weiter.</p>
+  </section>
+
+  <section>
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <h2>So erreichst du uns</h2>
+        <p>📍 <span>Sportplatzstraße 1<br />4642 Sattledt, Österreich</span></p>
+        <p>✉️ <span><a href="mailto:info@tc-sattledt.at">info@tc-sattledt.at</a></span></p>
+        <p>📞 <span><a href="tel:+4376295555">+43 7629 5555</a></span></p>
+        <p>🕘 <span>Clubhaus geöffnet: Mai – September</span></p>
+
+        <h3 style="margin-top: 2rem;">Folge uns</h3>
+        <p>Bleib über Facebook und Instagram immer auf dem Laufenden über Termine, Turniere und Vereinsfeste.</p>
+      </div>
+
+      <div>
+        <h2>Schreib uns</h2>
+        <form id="contact-form">
+          <div id="form-note" class="form-note"></div>
+          <div>
+            <label for="cname">Name *</label>
+            <input type="text" id="cname" name="name" required />
+          </div>
+          <div>
+            <label for="cemail">E-Mail *</label>
+            <input type="email" id="cemail" name="email" required />
+          </div>
+          <div>
+            <label for="cmessage">Nachricht *</label>
+            <textarea id="cmessage" name="message" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn">Nachricht senden</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-soft">
+    <div class="container">
+      <h2 class="section-title">Anfahrt</h2>
+      <p class="section-subtitle">Du findest uns direkt beim Sportzentrum Sattledt.</p>
+      <div class="map-embed">
+        <iframe
+          src="https://www.openstreetmap.org/export/embed.html?bbox=14.05%2C48.05%2C14.12%2C48.09&layer=mapnik&marker=48.07%2C14.08"
+          title="Karte Sattledt"
+          loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2 class="section-title">Impressum</h2>
+      <p class="section-subtitle">Angaben gemäß den gesetzlichen Vorgaben.</p>
+      <div style="max-width: 640px; margin: 0 auto; color: var(--color-muted);">
+        <p><strong>Tennisclub Sattledt</strong><br />
+        Sportplatzstraße 1, 4642 Sattledt, Österreich</p>
+        <p>Vereinsregister-Nr.: ZVR 000000000<br />
+        Vertretungsberechtigt: Thomas Huber (Obmann)</p>
+        <p>E-Mail: <a href="mailto:info@tc-sattledt.at">info@tc-sattledt.at</a><br />
+        Telefon: +43 7629 5555</p>
+        <p style="font-size: 0.85rem; margin-top: 1rem;">Hinweis: Diese Website ist ein Beispielprojekt. Alle Daten sind exemplarisch.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>🎾 TC Sattledt</h4>
+        <p>Der Tennisclub im Herzen von Sattledt. Tennis für Jung und Alt seit 1981.</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="verein.html">Verein</a></li>
+          <li><a href="training.html">Training</a></li>
+          <li><a href="anlage.html">Anlage</a></li>
+          <li><a href="mitglied-werden.html">Mitglied werden</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul class="footer-links">
+          <li>Sportplatzstraße 1</li>
+          <li>4642 Sattledt</li>
+          <li><a href="mailto:info@tc-sattledt.at">info@tc-sattledt.at</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year">2026</span> Tennisclub Sattledt · <a href="kontakt.html">Impressum & Kontakt</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
