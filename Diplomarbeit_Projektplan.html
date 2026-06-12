@@ -2,276 +2,173 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Projektplan Diplomarbeit – Schick & Manahl</title>
+<title>Projekthandbuch Diplomarbeit – Schick & Manahl</title>
 <style>
   @page {
     size: A4;
     margin: 14mm 15mm 16mm 15mm;
     @bottom-center {
       content: "Projektmanagement · HAK-Diplomarbeit · Schuljahr 2026/27";
-      font-family: "Helvetica", "Arial", sans-serif;
-      font-size: 7.5pt; color: #8a94a6;
+      font-family: "Helvetica","Arial",sans-serif; font-size: 7.5pt; color: #8a94a6;
     }
     @bottom-right {
       content: "Seite " counter(page) " / " counter(pages);
-      font-family: "Helvetica", "Arial", sans-serif;
-      font-size: 7.5pt; color: #8a94a6;
+      font-family: "Helvetica","Arial",sans-serif; font-size: 7.5pt; color: #8a94a6;
     }
   }
   * { box-sizing: border-box; }
-  body {
-    font-family: "Helvetica", "Arial", sans-serif;
-    font-size: 9.4pt; line-height: 1.42; color: #20242c; margin: 0;
-  }
-  h1, h2, h3 { font-family: "Helvetica", "Arial", sans-serif; color: #16314f; margin: 0; }
-  h2 {
-    font-size: 12.5pt; margin: 16px 0 7px 0; padding-bottom: 3px;
-    border-bottom: 2px solid #16314f; display: flex; align-items: baseline; gap: 8px;
-  }
-  h2 .num {
-    background: #16314f; color: #fff; font-size: 9pt; border-radius: 4px;
-    padding: 1px 7px; font-weight: 700;
-  }
-  h3 { font-size: 10pt; margin: 11px 0 4px 0; color: #1f4060; }
+  body { font-family: "Helvetica","Arial",sans-serif; font-size: 9.5pt; line-height: 1.42; color: #20242c; margin: 0; }
+  h1,h2,h3,h4 { font-family: "Helvetica","Arial",sans-serif; color: #16314f; margin: 0; }
+  h2 { font-size: 13pt; margin: 17px 0 8px 0; padding-bottom: 3px; border-bottom: 2px solid #16314f; display: flex; align-items: baseline; gap: 8px; }
+  h2 .num { background: #16314f; color: #fff; font-size: 9.5pt; border-radius: 4px; padding: 1px 8px; font-weight: 700; }
+  h3 { font-size: 10.3pt; margin: 11px 0 4px 0; color: #1f4060; }
   p { margin: 4px 0; }
   ul { margin: 4px 0 6px 0; padding-left: 16px; }
-  li { margin: 2px 0; }
+  li { margin: 2.5px 0; }
   .small { font-size: 8.4pt; color: #5a6473; }
   .src { color: #8a94a6; font-style: italic; }
   strong { color: #16314f; }
 
-  /* ---- Title block ---- */
-  .cover {
-    background: linear-gradient(120deg, #16314f 0%, #1f4f6b 100%);
-    color: #fff; padding: 20px 22px; border-radius: 9px; margin-bottom: 6px;
-  }
-  .cover .kicker { font-size: 8.5pt; letter-spacing: 2px; text-transform: uppercase; color: #9fd0d6; }
-  .cover h1 { color: #fff; font-size: 19pt; line-height: 1.15; margin: 5px 0 8px 0; }
-  .cover .authors { font-size: 10.5pt; color: #e7eef3; }
-  .cover .deadline {
-    display: inline-block; margin-top: 12px; background: #ffd23f; color: #16314f;
-    font-weight: 700; font-size: 10pt; padding: 5px 12px; border-radius: 5px;
-  }
+  /* Header */
+  .head { background: linear-gradient(120deg,#16314f 0%,#1f4f6b 100%); color: #fff; padding: 18px 22px; border-radius: 9px; }
+  .head .kicker { font-size: 8.5pt; letter-spacing: 2px; text-transform: uppercase; color: #9fd0d6; }
+  .head h1 { color: #fff; font-size: 18pt; line-height: 1.15; margin: 5px 0 7px 0; }
+  .head .meta { font-size: 10pt; color: #e7eef3; }
+  .head .deadline { display:inline-block; margin-top:11px; background:#ffd23f; color:#16314f; font-weight:700; font-size:9.5pt; padding:4px 11px; border-radius:5px; }
 
-  /* ---- Eckdaten grid ---- */
-  .facts { display: flex; gap: 8px; margin: 9px 0 2px 0; }
-  .fact {
-    flex: 1; background: #eef3f7; border-radius: 7px; padding: 8px 10px; border-top: 3px solid #2a9d8f;
-  }
-  .fact .lbl { font-size: 7.6pt; text-transform: uppercase; letter-spacing: .6px; color: #6c7a89; }
-  .fact .val { font-size: 9.6pt; font-weight: 700; color: #16314f; margin-top: 2px; }
-
-  /* ---- Faktenbox ---- */
-  .box {
-    background: #f1f6f8; border-left: 4px solid #2a9d8f; border-radius: 0 6px 6px 0;
-    padding: 8px 11px; margin: 8px 0; font-size: 8.9pt;
-  }
-  .box.warn { background: #fdf3ef; border-left-color: #e76f51; }
-  .box .bt { font-weight: 700; color: #16314f; display: block; margin-bottom: 2px; }
-
-  /* ---- Gantt ---- */
-  .gantt-wrap { break-inside: avoid; }
-  table.gantt { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 4px; }
-  table.gantt col.lbl { width: 23%; }
-  table.gantt th {
-    font-size: 7.8pt; color: #5a6473; font-weight: 700; padding: 3px 0; text-align: center;
-    border-bottom: 1.5px solid #c9d3dd;
-  }
-  table.gantt th.season { color: #16314f; }
-  table.gantt td { padding: 3px 1px; height: 17px; vertical-align: middle; }
-  table.gantt td.rl {
-    font-size: 8.3pt; color: #20242c; text-align: left; padding-right: 6px; font-weight: 600;
-  }
-  table.gantt td.cell { border-left: 1px dotted #dde3ea; }
-  table.gantt tr.band td.cell { background: #fafbfc; }
-  .bar {
-    border-radius: 9px; height: 12px; line-height: 12px; font-size: 6.8pt; color: #fff;
-    text-align: center; font-weight: 700; padding: 0 4px; white-space: nowrap; overflow: hidden;
-  }
-  .b-pm  { background: #6c7a89; }
-  .b-th  { background: #457b9d; }
-  .b-emp { background: #2a9d8f; }
-  .b-wr  { background: #e9914f; }
-  .b-fin { background: #c1556f; }
-  .ms { color: #d62828; font-size: 11pt; line-height: 1; text-align: center; font-weight: 700; }
-  .ms small { display: block; font-size: 6.4pt; color: #16314f; font-weight: 700; }
-  .xferien td.cell.fer { background: repeating-linear-gradient(45deg,#fdeede,#fdeede 3px,#fff 3px,#fff 6px); }
-  .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 7px; font-size: 8pt; color: #444; }
-  .legend span { display: inline-flex; align-items: center; gap: 5px; }
-  .legend i { width: 13px; height: 9px; border-radius: 5px; display: inline-block; }
-
-  /* ---- Milestone table ---- */
-  table.ms-tbl { width: 100%; border-collapse: collapse; font-size: 8.3pt; margin-top: 4px; }
-  table.ms-tbl th {
-    background: #16314f; color: #fff; text-align: left; padding: 4px 6px; font-size: 7.8pt;
-    text-transform: uppercase; letter-spacing: .4px;
-  }
-  table.ms-tbl td { padding: 3px 6px; border-bottom: 1px solid #e3e8ee; vertical-align: top; }
-  table.ms-tbl tr:nth-child(even) td { background: #f5f8fa; }
-  table.ms-tbl .id { font-weight: 700; color: #2a9d8f; }
-  table.ms-tbl .dt { white-space: nowrap; font-weight: 600; color: #16314f; }
-  table.ms-tbl tr.hl td { background: #fff6e0 !important; }
-  table.ms-tbl .who { color: #5a6473; white-space: nowrap; }
-
-  /* ---- PSP cards ---- */
-  .psp { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 5px; }
-  .ap {
-    flex: 1 1 31%; min-width: 30%; background: #f6f8fa; border-radius: 7px; padding: 7px 9px;
-    border-top: 3px solid #457b9d; font-size: 8.4pt;
-  }
-  .ap.g { border-top-color: #2a9d8f; }
-  .ap.o { border-top-color: #e9914f; }
-  .ap .h { font-weight: 700; color: #16314f; font-size: 8.9pt; display: block; margin-bottom: 2px; }
-  .ap .tag { font-size: 7.2pt; color: #fff; background: #6c7a89; border-radius: 3px; padding: 0 4px; }
-
-  .two { display: flex; gap: 12px; }
+  /* Goal columns */
+  .two { display: flex; gap: 14px; }
   .two > div { flex: 1; }
-  .reco li::marker { color: #2a9d8f; font-weight: 700; }
-  .risk li::marker { color: #e76f51; }
-  hr.sep { border: 0; border-top: 1px solid #e3e8ee; margin: 10px 0; }
+  .goal li::marker { color:#2a9d8f; font-weight:700; }
+  .ngoal li { list-style: none; position: relative; padding-left: 18px; margin: 5px 0; }
+  .ngoal li::before { content:"✕"; position:absolute; left:0; color:#e76f51; font-weight:700; }
+  .pill { display:inline-block; background:#eef3f7; border:1px solid #d4dde6; color:#16314f; font-size:7.6pt; border-radius:10px; padding:1px 8px; margin:1px 1px; }
+
+  /* Faktenbox */
+  .box { background:#f1f6f8; border-left:4px solid #2a9d8f; border-radius:0 6px 6px 0; padding:8px 11px; margin:8px 0; font-size:8.9pt; }
+  .box.warn { background:#fdf3ef; border-left-color:#e76f51; }
+  .box .bt { font-weight:700; color:#16314f; display:block; margin-bottom:2px; }
+
+  /* Stakeholder table */
+  table.tbl { width:100%; border-collapse:collapse; font-size:8.5pt; margin-top:4px; }
+  table.tbl th { background:#16314f; color:#fff; text-align:left; padding:4px 7px; font-size:7.8pt; text-transform:uppercase; letter-spacing:.4px; }
+  table.tbl td { padding:4px 7px; border-bottom:1px solid #e3e8ee; vertical-align:top; }
+  table.tbl tr:nth-child(even) td { background:#f5f8fa; }
+  table.tbl .ph { color:#2a9d8f; font-weight:700; }
+
+  /* Milestone table */
+  table.ms-tbl { width:100%; border-collapse:collapse; font-size:8.3pt; margin-top:4px; }
+  table.ms-tbl th { background:#16314f; color:#fff; text-align:left; padding:4px 6px; font-size:7.8pt; text-transform:uppercase; letter-spacing:.4px; }
+  table.ms-tbl td { padding:3px 6px; border-bottom:1px solid #e3e8ee; vertical-align:top; }
+  table.ms-tbl tr:nth-child(even) td { background:#f5f8fa; }
+  table.ms-tbl .id { font-weight:700; color:#2a9d8f; }
+  table.ms-tbl .dt { white-space:nowrap; font-weight:600; color:#16314f; }
+  table.ms-tbl tr.hl td { background:#fff6e0 !important; }
+  table.ms-tbl .who { color:#5a6473; white-space:nowrap; }
+
+  /* Gantt */
+  .gantt-wrap { break-inside: avoid; margin-top: 12px; }
+  table.gantt { width:100%; border-collapse:collapse; table-layout:fixed; margin-top:4px; }
+  table.gantt col.lbl { width:23%; }
+  table.gantt th { font-size:7.8pt; color:#5a6473; font-weight:700; padding:3px 0; text-align:center; border-bottom:1.5px solid #c9d3dd; }
+  table.gantt th.season { color:#16314f; }
+  table.gantt td { padding:3px 1px; height:17px; vertical-align:middle; }
+  table.gantt td.rl { font-size:8.3pt; color:#20242c; text-align:left; padding-right:6px; font-weight:600; }
+  table.gantt td.cell { border-left:1px dotted #dde3ea; }
+  table.gantt tr.band td.cell { background:#fafbfc; }
+  .bar { border-radius:9px; height:12px; line-height:12px; font-size:6.8pt; color:#fff; text-align:center; font-weight:700; padding:0 4px; white-space:nowrap; overflow:hidden; }
+  .b-pm{background:#6c7a89;} .b-th{background:#457b9d;} .b-emp{background:#2a9d8f;} .b-wr{background:#e9914f;} .b-fin{background:#c1556f;}
+  .ms { color:#d62828; font-size:11pt; line-height:1; text-align:center; font-weight:700; }
+  .ms small { display:block; font-size:6.4pt; color:#16314f; font-weight:700; }
+  .xferien td.cell.fer { background: repeating-linear-gradient(45deg,#fdeede,#fdeede 3px,#fff 3px,#fff 6px); }
+  .legend { display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:7px; font-size:8pt; color:#444; }
+  .legend span { display:inline-flex; align-items:center; gap:5px; }
+  .legend i { width:13px; height:9px; border-radius:5px; display:inline-block; }
+
+  /* PSP tree */
+  .psp-root { background:#16314f; color:#fff; text-align:center; font-weight:700; font-size:10pt; padding:8px; border-radius:7px; margin:6px auto 2px auto; width:70%; }
+  .psp-bus { width:2px; height:9px; background:#9fb3c4; margin:0 auto; }
+  .psp-grid { display:flex; flex-wrap:wrap; gap:8px; }
+  .ap { flex:1 1 31%; min-width:30%; background:#f6f8fa; border-radius:7px; padding:7px 9px; border-top:3px solid #457b9d; font-size:8.4pt; }
+  .ap.g { border-top-color:#2a9d8f; } .ap.o { border-top-color:#e9914f; }
+  .ap .h { font-weight:700; color:#16314f; font-size:8.9pt; display:block; margin-bottom:3px; }
+  .ap .tag { font-size:7pt; color:#fff; background:#6c7a89; border-radius:3px; padding:0 4px; font-weight:700; }
+  .ap ul { padding-left:14px; margin:3px 0 0 0; }
+  .ap li { margin:1.5px 0; }
+  hr.sep { border:0; border-top:1px solid #e3e8ee; margin:11px 0; }
 </style>
 </head>
 <body>
 
-<div class="cover">
-  <div class="kicker">Projektmanagement · Rückwärtsplanung</div>
-  <h1>Projektplan zur HAK-Diplomarbeit:<br>ESG &amp; Nachhaltigkeit im Bankwesen</h1>
-  <div class="authors">Simon Schick &amp; Max Manahl · Schuljahr 2026/27</div>
+<div class="head">
+  <div class="kicker">Projekthandbuch · Projektmanagement</div>
+  <h1>HAK-Diplomarbeit: ESG &amp; Nachhaltigkeit im Bankwesen</h1>
+  <div class="meta">Simon Schick &amp; Max Manahl · Schuljahr 2026/27</div>
   <span class="deadline">⏱ Zentrale Abgabe: 22. Februar 2027</span>
 </div>
 
-<div class="facts">
-  <div class="fact"><div class="lbl">Arbeitstyp</div><div class="val">Empirische Diplomarbeit (2 Teile)</div></div>
-  <div class="fact"><div class="lbl">Methode</div><div class="val">Experteninterviews + Doku­menten­analyse</div></div>
-  <div class="fact"><div class="lbl">Auswertung</div><div class="val">Qual. Inhaltsanalyse (Mayring)</div></div>
-  <div class="fact"><div class="lbl">Kritischer Pfad</div><div class="val">Interview-Akquise (Banken, KPMG/Deloitte)</div></div>
-</div>
-
-<p class="small"><strong>Grundidee der Rückwärtsplanung:</strong> Vom fixen Abgabetermin 22.02.2027 ausgehend werden drei harte Anker gesetzt – die <strong>Abgabe (22.02.)</strong>, die <strong>Rohfassung an die Betreuung (18.12.2026)</strong> als wichtigster Frühindikator und die <strong>Defensio (~30.03.2027)</strong>. Alle Arbeitspakete werden so terminiert, dass die empirische Erhebung – der zeitkritische Engpass – früh genug startet.</p>
-
-<!-- ===================== 1. RECHTLICHER RAHMEN ===================== -->
-<h2><span class="num">1</span> Rechtlicher &amp; terminlicher Rahmen</h2>
-<p>Die Diplomarbeit ist eine der drei Säulen der standardisierten Reife- und Diplomprüfung (sRDP) an der HAK. Verbindlich geregelt durch die <strong>Prüfungsordnung BMHS</strong> (RIS, Gesetzesnr. 20007646).</p>
-
+<!-- ===================== 1. ZIELE & NICHT-ZIELE ===================== -->
+<h2><span class="num">1</span> Projektziele und Nicht-Ziele</h2>
 <div class="two">
   <div>
-    <div class="box">
-      <span class="bt">§ 10 Abs. 1 – Abgabe</span>
-      Der schriftliche Teil ist <strong>spätestens 4 Wochen vor Beginn der Klausurprüfung</strong> abzugeben – zentral in digitaler Form (nicht per E-Mail) <em>und</em> zweifach gedruckt. Das selbst geführte <strong>Begleitprotokoll</strong> (§ 9 Abs. 2) ist beizulegen.
-    </div>
-    <div class="box">
-      <span class="bt">§ 8 – Themenfestlegung</span>
-      Im Einvernehmen mit der Betreuung <strong>spätestens in den ersten 3 Wochen des letzten Schuljahres</strong> (→ September 2026, offizielle Einreichung in der Genehmigungsdatenbank).
-    </div>
+    <h3>🎯 Projektziele</h3>
+    <ul class="goal">
+      <li><strong>Ergebnisziel:</strong> eine termingerecht bis <strong>22.02.2027</strong> abgegebene, positiv beurteilte empirische Diplomarbeit zur Frage, wie österreichische Banken ESG-/Nachhaltigkeitskriterien in ihre Geschäftstätigkeit integrieren – inkl. erfolgreich absolvierter Defensio (~30.03.–02.04.2027).</li>
+      <li><strong>Vorgehensziel:</strong> empirische Beantwortung über <strong>2–4 qualitative Experteninterviews pro Person</strong> (Banken + Big-Four-Beratung), ergänzt durch Dokumentenanalyse von Nachhaltigkeitsberichten; Auswertung mittels qualitativer Inhaltsanalyse (Mayring).</li>
+      <li><strong>Teilziele (Arbeitsteilung):</strong> Teil&nbsp;A (Simon) – ESG in Kreditvergabe &amp; Risiko (EU-Taxonomie, SFDR, EBA/EZB/FMA); Teil&nbsp;B (Max) – nachhaltige Finanzprodukte (Green Bonds, ESG-Fonds, SFDR-Offenlegung Art.&nbsp;6/8/9).</li>
+      <li><strong>Formalziel:</strong> Erfüllung der verpflichtenden PM-Vorgaben der HAK (Projektauftrag, PSP, Meilenstein-/Balkenplan, Begleitprotokoll).</li>
+    </ul>
+    <div class="box"><span class="bt">Offen / zu konkretisieren</span>Die präzise Forschungsfrage (z.&nbsp;B. Eingrenzung auf Kreditvergabe vs. Firmenkundenberatung, Region, Bankentyp) ist <strong>noch festzulegen</strong> und wird mit der Betreuung geschärft.</div>
   </div>
   <div>
-    <div class="box">
-      <span class="bt">§ 9 Abs. 4 – Defensio</span>
-      Präsentation + Diskussion <strong>höchstens 25 Min pro Person</strong>, überwiegend Diskussion. Empfohlener Präsentationsanteil ~6–8 Min. <span class="small">(Die „15-Minuten"-Angabe gilt für mündliche Teilprüfungen, nicht für die Defensio.)</span>
-    </div>
-    <div class="box warn">
-      <span class="bt">⚠ Klausurtermine Haupttermin 2027 (BGBl. II 19/2025)</span>
-      Deutsch 05.05. · Angew. Mathematik 10.05. · Englisch 11.05. → gesetzliche Mindestfrist ≈ <strong>Anfang April 2027</strong>. Der schulinterne <strong>22.02.2027</strong> liegt bewusst davor (mehr Korrektur- &amp; Defensio-Zeit).
-    </div>
+    <h3>🚫 Nicht-Ziele</h3>
+    <ul class="ngoal">
+      <li>Die Entwicklung oder Programmierung eines eigenen ESG-Bewertungs- bzw. Scoring-Tools ist nicht Bestandteil dieser Arbeit; es werden lediglich bestehende Rahmenwerke (EU-Taxonomie, SFDR) angewendet und gegenübergestellt.</li>
+      <li>Eine quantitativ-repräsentative Befragung ist nicht Ziel; die Erhebung beschränkt sich bewusst auf wenige qualitative Experteninterviews (HAK-Niveau).</li>
+      <li>Ein internationaler Vergleich mit ausländischen Banken ist nicht vorgesehen; der Fokus liegt auf österreichischen Instituten.</li>
+      <li>Eine juristische bzw. aufsichtsrechtliche Detailbewertung erfolgt nicht; rechtliche Grundlagen dienen ausschließlich als Rahmen.</li>
+      <li>Es werden keine Anlage- oder Kaufempfehlungen abgegeben und keine einzelnen Banken oder Produkte bewertet bzw. gerankt.</li>
+    </ul>
   </div>
 </div>
-<p class="small"><strong>Defensio-Fenster 2026/27:</strong> Ende März bis Anfang April – am Beispiel der Wiener HA „Die WI'MO" der <strong>30.03.–02.04.2027</strong>. Zwischen Abgabe (22.02.) und Defensio liegen rund <strong>5 Wochen</strong> reine Vorbereitungszeit. <span class="src">Schulspezifische Termine je Standort verifizieren.</span></p>
 
-<!-- ===================== 2. GANTT ===================== -->
-<h2><span class="num">2</span> Zeitplan – Balkendiagramm (Gantt)</h2>
-<div class="gantt-wrap">
-<table class="gantt">
-  <colgroup>
-    <col class="lbl"><col><col><col><col><col><col><col><col><col><col>
-  </colgroup>
-  <thead>
-    <tr>
-      <th></th>
-      <th class="season">Mai</th><th class="season">Jun</th>
-      <th class="season">Sep</th><th class="season">Okt</th><th class="season">Nov</th><th class="season">Dez</th>
-      <th class="season">Jan</th><th class="season">Feb</th>
-      <th class="season">Mär</th><th class="season">Apr</th>
-    </tr>
-  </thead>
+<!-- ===================== 2. PROJEKTKONTEXT ===================== -->
+<h2><span class="num">2</span> Sozialer und sachlicher Projektkontext</h2>
+
+<h3>📚 Sachlicher Kontext</h3>
+<p class="small">Die Diplomarbeit ist eine der drei Säulen der standardisierten Reife- und Diplomprüfung (sRDP) an der HAK und damit in einen <strong>rechtlich-organisatorischen, thematischen und methodischen</strong> Rahmen eingebettet.</p>
+<div class="two">
+  <div>
+    <div class="box"><span class="bt">Rechtlich-organisatorisch – Prüfungsordnung BMHS</span>
+      <strong>§ 8</strong>: Themenfestlegung in den ersten 3 Wochen des letzten Schuljahres.<br>
+      <strong>§ 9 Abs. 2/4</strong>: Begleitprotokoll je Person; Defensio max. 25 Min/Person (überwiegend Diskussion).<br>
+      <strong>§ 10 Abs. 1</strong>: zentrale Abgabe spätestens 4 Wochen vor Klausurbeginn, digital + 2× gedruckt.</div>
+  </div>
+  <div>
+    <div class="box warn"><span class="bt">⚠ Terminrahmen 2027</span>
+      Klausuren Haupttermin (BGBl. II 19/2025): Deutsch 05.05., Mathematik 10.05., Englisch 11.05. → gesetzl. Mindestfrist ≈ Anfang April. Der schulinterne Abgabetermin <strong>22.02.2027</strong> liegt bewusst davor. Defensio-Fenster ~<strong>30.03.–02.04.2027</strong>. <span class="src">Schulspezifische Termine je Standort verifizieren.</span></div>
+  </div>
+</div>
+<p><strong>Thematischer Kontext:</strong> nachhaltige Finanzwirtschaft / Sustainable Finance – EU-Taxonomie, SFDR, Green Bonds (EU-GBS), ESG-/Klima-/Transitionsrisiken, Vorgaben von EBA, EZB und FMA sowie deren Einfluss auf Kreditvergabe, Bonitätsprüfung und Offenlegung. <strong>Methodischer Kontext:</strong> qualitativ-empirisch (Experteninterviews + Dokumentenanalyse, Auswertung nach Mayring), unter Beachtung der DSGVO (Einwilligung, Anonymisierung).</p>
+
+<h3>👥 Sozialer Kontext – Stakeholder</h3>
+<table class="tbl">
+  <thead><tr><th style="width:26%">Stakeholder</th><th style="width:33%">Bezug / Rolle</th><th style="width:41%">Erwartung / Beitrag</th></tr></thead>
   <tbody>
-    <tr class="band">
-      <td class="rl">AP1 · Projektmanagement</td>
-      <td class="cell" colspan="8"><div class="bar b-pm">durchgehend: Auftrag · PSP · Protokolle · Betreuung</div></td>
-      <td class="cell"></td><td class="cell"></td>
-    </tr>
-    <tr>
-      <td class="rl">AP2 · Literatur &amp; Theorie</td>
-      <td class="cell"></td><td class="cell"></td>
-      <td class="cell" colspan="3"><div class="bar b-th">Sep–Nov</div></td>
-      <td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td>
-    </tr>
-    <tr class="band">
-      <td class="rl">AP3a · Interview-Vorbereitung</td>
-      <td class="cell"></td><td class="cell"></td>
-      <td class="cell"><div class="bar b-emp">Sep</div></td>
-      <td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td>
-    </tr>
-    <tr>
-      <td class="rl">AP3b · Interviews durchführen</td>
-      <td class="cell"></td><td class="cell"></td><td class="cell"></td>
-      <td class="cell" colspan="2"><div class="bar b-emp">Okt–Nov</div></td>
-      <td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td>
-    </tr>
-    <tr class="band">
-      <td class="rl">AP3c · Transkription</td>
-      <td class="cell"></td><td class="cell"></td><td class="cell"></td>
-      <td class="cell" colspan="3"><div class="bar b-emp">laufend</div></td>
-      <td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td>
-    </tr>
-    <tr>
-      <td class="rl">AP4 · Dokumentenanalyse</td>
-      <td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td>
-      <td class="cell" colspan="2"><div class="bar b-emp">Nov–Dez</div></td>
-      <td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td>
-    </tr>
-    <tr class="band">
-      <td class="rl">AP5 · Verschriftlichung</td>
-      <td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td>
-      <td class="cell" colspan="3"><div class="bar b-wr">Hauptteil Nov–Jan</div></td>
-      <td class="cell"></td><td class="cell"></td><td class="cell"></td>
-    </tr>
-    <tr>
-      <td class="rl">AP6 · Überarbeitung/Feinschliff</td>
-      <td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td>
-      <td class="cell" colspan="2"><div class="bar b-fin">Jan–Feb</div></td>
-      <td class="cell"></td><td class="cell"></td>
-    </tr>
-    <tr class="band">
-      <td class="rl">AP6 · Defensio-Vorbereitung</td>
-      <td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td>
-      <td class="cell"><div class="bar b-fin">Mär</div></td>
-      <td class="cell"></td>
-    </tr>
-    <tr class="xferien">
-      <td class="rl ms">◆ Meilensteine</td>
-      <td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td>
-      <td class="cell fer ms">◆<small>Rohfassung 18.12.</small></td>
-      <td class="cell"></td>
-      <td class="cell ms">◆<small>Abgabe 22.02.</small></td>
-      <td class="cell ms">◆<small>Defensio ~31.03.</small></td>
-      <td class="cell"></td>
-    </tr>
+    <tr><td><strong>Projektteam</strong> – Simon Schick (Teil A), Max Manahl (Teil B)</td><td>Verfasser, gemeinsame Koordination</td><td>fristgerechte, positiv beurteilte Arbeit; faire Arbeitsteilung</td></tr>
+    <tr><td><strong class="ph">[Betreuer:in]</strong> (kaufm. Bereich)</td><td>fachliche Begleitung &amp; Beurteilung</td><td>regelmäßiges Feedback (M4/M5/M7/M8), Freigabe der Rohfassung</td></tr>
+    <tr><td><strong class="ph">[Schule]</strong> / Direktion</td><td>Organisation &amp; Genehmigung</td><td>Themengenehmigung, zentrale Abgabe, Defensio-Organisation</td></tr>
+    <tr><td><strong>Prüfungskommission</strong></td><td>Defensio</td><td>Beurteilung von Präsentation &amp; Diskussion</td></tr>
+    <tr><td><strong class="ph">[Bank 1]</strong>, <strong class="ph">[Bank 2]</strong> – Risikomanagement/Kreditrisiko</td><td>Interviewpartner (Empirie)</td><td>Experteneinschätzungen; Termin- &amp; Compliance-Freigabe</td></tr>
+    <tr><td><strong class="ph">[Big-Four-Beratung]</strong> (KPMG/Deloitte), ESG-/Sustainable-Finance-Advisory</td><td>Interviewpartner (Empirie)</td><td>Markt- &amp; Beratungsperspektive auf ESG</td></tr>
+    <tr><td><strong class="ph">[Korrekturleser:in / Lektorat]</strong></td><td>externe Qualitätssicherung</td><td>sprachliche Korrektur, Plausibilitätscheck</td></tr>
+    <tr><td>Interviewpartner als <strong>DSGVO-Betroffene</strong></td><td>Datenschutz</td><td>schriftliche Einwilligung, Anonymisierung der Transkripte</td></tr>
   </tbody>
 </table>
-<div class="legend">
-  <span><i class="b-pm"></i>Projektmanagement</span>
-  <span><i class="b-th"></i>Theorie/Literatur</span>
-  <span><i class="b-emp"></i>Empirie (Interviews &amp; Analyse)</span>
-  <span><i class="b-wr"></i>Verschriftlichung</span>
-  <span><i class="b-fin"></i>Finalisierung &amp; Defensio</span>
-  <span><span style="color:#d62828;font-weight:700">◆</span> Meilenstein</span>
-  <span><i style="background:repeating-linear-gradient(45deg,#fdeede,#fdeede 2px,#fff 2px,#fff 4px)"></i>Weihnachtsferien</span>
-</div>
-<p class="small">Juli/August = Sommerferien (nicht eingeplant). Weihnachtsferien ~24.12.2026–06.01.2027 und die regional gestaffelten Semesterferien (Februar) reduzieren die effektiven Arbeitstage – im Puffer grob berücksichtigt.</p>
-</div>
+<p class="small"><span class="ph">Grün = Platzhalter</span>, vor Projektstart durch konkrete Namen/Institutionen zu ersetzen.</p>
 
-<!-- ===================== 3. MEILENSTEINPLAN ===================== -->
-<h2><span class="num">3</span> Meilensteinplan (rückwärts vom 22.02.2027)</h2>
+<!-- ===================== 3. MEILENSTEINE ===================== -->
+<h2><span class="num">3</span> Meilensteine</h2>
 <table class="ms-tbl">
   <thead><tr><th style="width:5%">#</th><th style="width:48%">Meilenstein</th><th style="width:20%">Plantermin</th><th style="width:12%">Vorlauf</th><th style="width:15%">Verantwortlich</th></tr></thead>
   <tbody>
@@ -294,75 +191,93 @@
   </tbody>
 </table>
 
+<div class="gantt-wrap">
+<h3>📊 Balkenplan (Gantt-Übersicht 2026/27)</h3>
+<table class="gantt">
+  <colgroup><col class="lbl"><col><col><col><col><col><col><col><col><col><col></colgroup>
+  <thead><tr>
+    <th></th>
+    <th class="season">Mai</th><th class="season">Jun</th>
+    <th class="season">Sep</th><th class="season">Okt</th><th class="season">Nov</th><th class="season">Dez</th>
+    <th class="season">Jan</th><th class="season">Feb</th><th class="season">Mär</th><th class="season">Apr</th>
+  </tr></thead>
+  <tbody>
+    <tr class="band"><td class="rl">AP1 · Projektmanagement</td>
+      <td class="cell" colspan="8"><div class="bar b-pm">durchgehend: Auftrag · PSP · Protokolle · Betreuung</div></td>
+      <td class="cell"></td><td class="cell"></td></tr>
+    <tr><td class="rl">AP2 · Literatur &amp; Theorie</td>
+      <td class="cell"></td><td class="cell"></td>
+      <td class="cell" colspan="3"><div class="bar b-th">Sep–Nov</div></td>
+      <td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+    <tr class="band"><td class="rl">AP3a · Interview-Vorbereitung</td>
+      <td class="cell"></td><td class="cell"></td>
+      <td class="cell"><div class="bar b-emp">Sep</div></td>
+      <td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+    <tr><td class="rl">AP3b · Interviews durchführen</td>
+      <td class="cell"></td><td class="cell"></td><td class="cell"></td>
+      <td class="cell" colspan="2"><div class="bar b-emp">Okt–Nov</div></td>
+      <td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+    <tr class="band"><td class="rl">AP3c · Transkription</td>
+      <td class="cell"></td><td class="cell"></td><td class="cell"></td>
+      <td class="cell" colspan="3"><div class="bar b-emp">laufend</div></td>
+      <td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+    <tr><td class="rl">AP4 · Dokumentenanalyse</td>
+      <td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td>
+      <td class="cell" colspan="2"><div class="bar b-emp">Nov–Dez</div></td>
+      <td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+    <tr class="band"><td class="rl">AP5 · Verschriftlichung</td>
+      <td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td>
+      <td class="cell" colspan="3"><div class="bar b-wr">Hauptteil Nov–Jan</div></td>
+      <td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+    <tr><td class="rl">AP6 · Überarbeitung/Feinschliff</td>
+      <td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td>
+      <td class="cell" colspan="2"><div class="bar b-fin">Jan–Feb</div></td>
+      <td class="cell"></td><td class="cell"></td></tr>
+    <tr class="band"><td class="rl">AP6 · Defensio-Vorbereitung</td>
+      <td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td>
+      <td class="cell"><div class="bar b-fin">Mär</div></td><td class="cell"></td></tr>
+    <tr class="xferien"><td class="rl ms">◆ Meilensteine</td>
+      <td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td>
+      <td class="cell fer ms">◆<small>Rohfassung 18.12.</small></td>
+      <td class="cell"></td>
+      <td class="cell ms">◆<small>Abgabe 22.02.</small></td>
+      <td class="cell ms">◆<small>Defensio ~31.03.</small></td>
+      <td class="cell"></td></tr>
+  </tbody>
+</table>
+<div class="legend">
+  <span><i class="b-pm"></i>Projektmanagement</span>
+  <span><i class="b-th"></i>Theorie/Literatur</span>
+  <span><i class="b-emp"></i>Empirie</span>
+  <span><i class="b-wr"></i>Verschriftlichung</span>
+  <span><i class="b-fin"></i>Finalisierung &amp; Defensio</span>
+  <span><span style="color:#d62828;font-weight:700">◆</span> Meilenstein</span>
+  <span><i style="background:repeating-linear-gradient(45deg,#fdeede,#fdeede 2px,#fff 2px,#fff 4px)"></i>Weihnachtsferien</span>
+</div>
+<p class="small">Juli/August = Sommerferien (nicht eingeplant). Weihnachtsferien ~24.12.2026–06.01.2027 und die regional gestaffelten Semesterferien (Februar) reduzieren die effektiven Arbeitstage – im Puffer grob berücksichtigt.</p>
+</div>
+
 <!-- ===================== 4. PSP ===================== -->
-<h2><span class="num">4</span> Projektstrukturplan – Arbeitspakete</h2>
-<div class="psp">
-  <div class="ap"><span class="h">AP1 · Projektmanagement &amp; Organisation <span class="tag">gemeinsam</span></span>Projektauftrag, Zielplan, PSP, Meilenstein-/Balkenplan, Begleitprotokolle, Betreuungsgespräche, Risikomanagement. PM-Tools sind an der HAK <strong>verpflichtender, prozessorientierter Bestandteil</strong> – keine Ex-post-Betrachtung.</div>
-  <div class="ap"><span class="h">AP2 · Literatur &amp; Theorie <span class="tag">getrennt</span></span><strong>Simon (Teil A):</strong> EU-Taxonomie, SFDR, ESG-/Klima-/Transitionsrisiken, EBA-Leitlinien, EZB-Leitfaden, FMA, CRD – Einfluss auf Kreditvergabe &amp; Bonität.<br><strong>Max (Teil B):</strong> Green Bonds (EU-GBS), ESG-Fonds, SFDR-Offenlegung (Art. 6/8/9), Transparenz.</div>
-  <div class="ap g"><span class="h">AP3 · Empirie – Experteninterviews <span class="tag">koord. / getr.</span></span>Sampling, Leitfadenerstellung, Terminakquise, Durchführung, Transkription, qualitative Inhaltsanalyse nach Mayring, Einwilligung &amp; DSGVO-Klärung.</div>
-  <div class="ap g"><span class="h">AP4 · Dokumentenanalyse</span>Auswertung von Nachhaltigkeitsberichten ausgewählter Banken – ESG-/Klimarisikobericht (Simon), Produkt- &amp; Offenlegungsdokumente (Max).</div>
-  <div class="ap o"><span class="h">AP5 · Verschriftlichung</span>Theorie → Ergebnisse → Diskussion → Einleitung/Abstract (Deutsch + Fremdsprache) → Fazit.</div>
-  <div class="ap o"><span class="h">AP6 · Finalisierung</span>Korrektur, Layout, Plagiatscheck, Druck/Bindung, Defensio-Vorbereitung.</div>
-</div>
-
-<!-- ===================== 5. KRITISCHER PFAD ===================== -->
-<h2><span class="num">5</span> Kritischer Pfad: empirische Erhebung</h2>
-<p class="small">Der häufigste Engpass sind schwer erreichbare Gatekeeper (Banken, Big-Four-Beratungen). Praktische Eckwerte – früh planen!</p>
-<div class="two">
-  <div>
-    <div class="box"><span class="bt">📨 Akquise &amp; Vorlauf</span>Anfragen zu <strong>Schulbeginn (Sep 2026)</strong>, 2. Kontaktversuch nach ~2 Wochen. Deutlich mehr Personen anfragen als nötig (<strong>Response-Quote 30–50 %</strong>). Realistischer Vorlauf bis Termin: <strong>~4 Wochen</strong>, mit HR-/Compliance-Freigabe eher mehr.</div>
-    <div class="box"><span class="bt">👥 Anzahl</span>Auf vorwissenschaftlichem HAK-Niveau <strong>~2–4 fokussierte Interviews pro Person</strong> realistisch und ausreichend (die in Bachelor-Leitfäden genannten 5–8 sind nicht erforderlich).</div>
-  </div>
-  <div>
-    <div class="box"><span class="bt">⏲ Aufwand (Faustregeln)</span><strong>Transkription:</strong> sofort nach jedem Interview; pro Stunde Audio 5–10 h manuell bzw. 1,5–2,5 h KI-gestützt + Nachkorrektur.<br><strong>Auswertung gesamt:</strong> ~10–15 h pro Interviewstunde (Mayring/Kuckartz).</div>
-    <div class="box"><span class="bt">🔒 Datenschutz</span>Schriftliche Einwilligung <strong>vor</strong> Aufnahmebeginn, Anonymisierung, Transkripte vollständig in den Anhang.</div>
-  </div>
-</div>
-
-<!-- ===================== 6. EMPFEHLUNGEN & RISIKEN ===================== -->
-<h2><span class="num">6</span> Empfehlungen &amp; Risikomanagement</h2>
-<div class="two">
-  <div>
-    <h3>✅ Handlungsempfehlungen</h3>
-    <p class="small" style="margin:0"><strong>Sofort (Mai–Juni 2026):</strong></p>
-    <ul class="reco">
-      <li>Thema mit Untertiteln (Teil A/B) + Grobgliederung fixieren, Betreuung verbindlich wählen.</li>
-      <li>PM-Tools erstellen (Auftrag, PSP, Meilenstein-/Balkenplan).</li>
-      <li>Longlist möglicher Interviewpartner aufbauen, Netzwerke aktivieren.</li>
-    </ul>
-    <p class="small" style="margin:0"><strong>Schulbeginn (Sep 2026):</strong></p>
-    <ul class="reco">
-      <li>Themeneinreichung in den ersten 3 Wochen (gesetzliche Frist).</li>
-      <li>Interviewanfragen sofort versenden – mit Überbuchung.</li>
-      <li>Betreuungstermine fürs ganze Jahr fixieren (an M4/M5/M7/M8 ausgerichtet, ~3-Wochen-Rhythmus).</li>
-    </ul>
-    <p class="small" style="margin:0"><strong>Herbst (Okt–Dez 2026):</strong></p>
-    <ul class="reco">
-      <li>Theorieteil bis Anfang Oktober abschließen (fundiert die Interviewfragen).</li>
-      <li>Interviews bis Mitte November fertig + sofort transkribieren.</li>
-      <li><strong>Rohfassung bis 18.12. – nicht verhandelbar</strong> (Frühindikator für den 22.02.-Termin).</li>
-    </ul>
-  </div>
-  <div>
-    <h3>⚠ Risiken &amp; Trigger</h3>
-    <ul class="risk">
-      <li><strong>Keine Interviewzusagen bis Ende September</strong> → Methodik anpassen (mehr Dokumentenanalyse, schriftliche Experten-Statements per E-Mail) oder Interviewzahl reduzieren.</li>
-      <li><strong>Rohfassung am 18.12. unvollständig</strong> → Weihnachtsferien als Voll-Schreibzeit nutzen, Feedbackschleife straffen.</li>
-      <li><strong>Schulinterner Abgabetermin ≠ 22.02.</strong> (jede Schule legt selbst fest) → Plan um die Differenz verschieben; 4-Wochen-vor-Klausur (~Anfang April) bleibt die äußerste Grenze.</li>
-    </ul>
-    <div class="box warn">
-      <span class="bt">Zu verifizieren / Caveats</span>
-      <ul style="margin:2px 0 0 0">
-        <li>Konkreter Abgabetermin, Defensio-Tage &amp; Zwischenbericht-Rhythmus der <strong>eigenen Schule</strong> (2027-Daten stammen von einer Wiener HAK).</li>
-        <li>Exakte Landes-<strong>Ferientermine 2026/27</strong> ergänzen.</li>
-        <li>Aufwandswerte aus Bachelor-/Master-Leitfäden: auf HAK-Niveau absolut niedriger, Relationen gelten.</li>
-      </ul>
-    </div>
-  </div>
+<h2><span class="num">4</span> Projektstrukturplan (PSP)</h2>
+<div class="psp-root">Diplomarbeit „ESG &amp; Nachhaltigkeit im Bankwesen"</div>
+<div class="psp-bus"></div>
+<div class="psp-grid">
+  <div class="ap"><span class="h">AP1 · Projektmanagement &amp; Organisation <span class="tag">gemeinsam</span></span>
+    <ul><li>Projektauftrag, Zielplan, PSP</li><li>Meilenstein- &amp; Balkenplan</li><li>Begleitprotokolle, Betreuungsgespräche</li><li>Risikomanagement</li></ul></div>
+  <div class="ap"><span class="h">AP2 · Literatur &amp; Theorie <span class="tag">getrennt</span></span>
+    <ul><li>Teil A (Simon): EU-Taxonomie, SFDR, ESG-/Klimarisiken, EBA/EZB/FMA, Kreditvergabe &amp; Bonität</li><li>Teil B (Max): Green Bonds (EU-GBS), ESG-Fonds, SFDR-Offenlegung (Art. 6/8/9), Transparenz</li></ul></div>
+  <div class="ap g"><span class="h">AP3 · Empirie – Experteninterviews <span class="tag">koord./getr.</span></span>
+    <ul><li>Sampling &amp; Leitfadenerstellung</li><li>Terminakquise &amp; Durchführung</li><li>Transkription</li><li>qual. Inhaltsanalyse (Mayring), DSGVO-Klärung</li></ul></div>
+  <div class="ap g"><span class="h">AP4 · Dokumentenanalyse</span>
+    <ul><li>Nachhaltigkeitsberichte ausgewählter Banken</li><li>Simon: ESG-/Klimarisikobericht</li><li>Max: Produkt- &amp; Offenlegungsdokumente</li></ul></div>
+  <div class="ap o"><span class="h">AP5 · Verschriftlichung</span>
+    <ul><li>Theorie → Ergebnisse → Diskussion</li><li>Einleitung / Abstract (Deutsch + Fremdsprache)</li><li>Fazit</li></ul></div>
+  <div class="ap o"><span class="h">AP6 · Finalisierung</span>
+    <ul><li>Korrektur, Layout, Plagiatscheck</li><li>Druck &amp; Bindung</li><li>Defensio-Vorbereitung</li></ul></div>
 </div>
 
 <hr class="sep">
-<p class="small src">Erstellt von Simon Schick &amp; Max Manahl · Projektmanagement-Beleg zur Diplomarbeit · Quellen: Prüfungsordnung BMHS (RIS), BGBl. II 19/2025, BMBWF/diplomarbeiten-bbs.at, HAK-Leitfäden (Reutte, Steyr, Althofen), Terminplan HA „Die WI'MO" 2026/27. Termine ohne fixe Quelle = Planwerte, schulintern zu bestätigen.</p>
+<p class="small src">Erstellt von Simon Schick &amp; Max Manahl · Projektmanagement-Beleg zur Diplomarbeit · Grün markierte Angaben = Platzhalter, vor Projektstart zu konkretisieren. Quellen: Prüfungsordnung BMHS (RIS), BGBl. II 19/2025, BMBWF/diplomarbeiten-bbs.at, HAK-Leitfäden. Termine ohne fixe Quelle = schulintern zu bestätigende Planwerte.</p>
 
 </body>
 </html>
